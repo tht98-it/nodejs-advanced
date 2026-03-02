@@ -1,0 +1,78 @@
+'use strict'
+
+const { BadRequestError } = require('../core/error.response')
+const { product, clothing, electronic, furniture } = require('../models/product.model')
+
+class ProductFactory {
+    static productRegistry = {}
+
+    static registerProductType(type, classRef) {
+        ProductFactory.productRegistry[type] = classRef
+    }
+
+    static async createProduct(type, payload) {
+        const productClass = ProductFactory.productRegistry[type]
+        if (!productClass) throw new BadRequestError(`Invalid Product Type: ${type}`)
+
+        return new productClass(payload).createProduct()
+    }
+}
+
+class Product {
+    constructor({
+        product_name, product_thumb, product_description, product_price,
+        product_quantity, product_type, product_shop, product_attributes
+    }) {
+        this.product_name = product_name
+        this.product_thumb = product_thumb
+        this.product_description = product_description
+        this.product_price = product_price
+        this.product_quantity = product_quantity
+        this.product_type = product_type
+        this.product_shop = product_shop
+        this.product_attributes = product_attributes
+    }
+
+    async createProductModel(product_id) {
+        return await product.create({ ...this, _id: product_id })
+    }
+}
+
+const createProductBase = async (instance, modelCon) => {
+    const newRecordCon = await modelCon.create({
+        ...instance.product_attributes,
+        product_shop: instance.product_shop
+    })
+
+    if (!newRecordCon) throw new BadRequestError(`Create new ${modelCon.modelName} error`)
+
+    const newProduct = await instance.createProductModel(newRecordCon._id)
+    
+    if (!newProduct) throw new BadRequestError('Create new Product error')
+
+    return newProduct
+}
+
+class Clothings extends Product {
+    async createProduct() {
+        return await createProductBase(this, clothing)
+    }
+}
+
+class Electronics extends Product {
+    async createProduct() {
+        return await createProductBase(this, electronic)
+    }
+}
+
+class Furnitures extends Product {
+    async createProduct() {
+        return await createProductBase(this, furniture)
+    }
+}
+
+ProductFactory.registerProductType('Electronics', Electronics)
+ProductFactory.registerProductType('Clothings', Clothings)
+ProductFactory.registerProductType('Furnitures', Furnitures)
+
+module.exports = ProductFactory

@@ -1,0 +1,43 @@
+@url_dev=http://localhost:3056/v1/api
+
+### signup
+
+POST {{url_dev}}/shop/signup
+Content-Type: application/json
+x-api-key: 73fea25fef39a163bd5e78dc4b838a41ab7bcbdb3c96e9baa3f26d4269616e720f1eac36372749979da58d0b397ca7fce9a95a75618998aba45e6a85b5101ef7
+
+{
+    "name": "Nova",
+    "email": "nova@example.com",
+    "password": "Zasd1122@"
+}
+
+
+### login
+
+POST {{url_dev}}/shop/login
+Content-Type: application/json
+x-api-key: 73fea25fef39a163bd5e78dc4b838a41ab7bcbdb3c96e9baa3f26d4269616e720f1eac36372749979da58d0b397ca7fce9a95a75618998aba45e6a85b5101ef7
+
+{
+    "email": "nova@example.com",
+    "password": "Zasd1122@"
+}
+
+### Log out
+
+POST {{url_dev}}/shop/logout
+Content-Type: application/json
+x-api-key: 73fea25fef39a163bd5e78dc4b838a41ab7bcbdb3c96e9baa3f26d4269616e720f1eac36372749979da58d0b397ca7fce9a95a75618998aba45e6a85b5101ef7
+x-client-id: 697afd5f7c1edea192f17fcb
+authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTdhZmQ1ZjdjMWVkZWExOTJmMTdmY2IiLCJlbWFpbCI6IlNlcEhhaUBleGFtcGxlLmNvbSIsImlhdCI6MTc2OTY2OTAzMCwiZXhwIjoxNzY5ODQxODMwfQ.npCLBEAwlxUdHGqHEKxlY0m0Wq_zNQqTp_OgB3M9w4k
+
+
+### Handle Refresh Token
+
+POST {{url_dev}}/shop/handlerRefreshToken
+Content-Type: application/json
+x-api-key: 73fea25fef39a163bd5e78dc4b838a41ab7bcbdb3c96e9baa3f26d4269616e720f1eac36372749979da58d0b397ca7fce9a95a75618998aba45e6a85b5101ef7
+x-client-id:69819a8af87c0a8095349d16
+x-rtoken-id:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTgxOWE4YWY4N2MwYTgwOTUzNDlkMTYiLCJlbWFpbCI6Im5vdmFAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzAxMTA4MDgsImV4cCI6MTc3MDcxNTYwOH0.yaqVAZ4qYByg6hJLjde6ZYEmf1DzrVOfE4Y1LRrgfCo
+authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTgxOWE4YWY4N2MwYTgwOTUzNDlkMTYiLCJlbWFpbCI6Im5vdmFAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzAxMTA4MDgsImV4cCI6MTc3MDI4MzYwOH0.UNiLlD6Jhg6FWBBw3ZDZQMuZmrTgyAi_noMAppXLVtc

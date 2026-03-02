@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  shopdev-db:
+    image: mongo:latest
+    container_name: shopdev-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: shopdev
+    volumes:
+      - ./db_data:/data/db
