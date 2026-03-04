@@ -9,6 +9,7 @@ const productController = require('../../controllers/product.controller');
 router.use(authenticationV2)
 
 router.post("", asyncHandler(productController.createProduct))
+router.post("/public/:id" , asyncHandler(productController.publishProductByShop))
 
 router.get("/drafts/all" , asyncHandler(productController.getAllDraftsForShop))
 router.get("/published/all" , asyncHandler(productController.getAllPublishForShop))

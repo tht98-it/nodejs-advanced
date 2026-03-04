@@ -1,0 +1,6 @@
+@url_dev=http://localhost:3056/v1/api
+@api_key=my-secret-key-123
+
+### shop/module-note
+# No endpoints are currently declared in `src/routes/shop/index.js`.
+# Keep this file for per-module structure consistency.

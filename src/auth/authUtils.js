@@ -53,9 +53,6 @@ const authenticationV2 = asyncHandler(async (req, res, next) => {
     if (refreshToken) {
         try {
             const decodeUser = await verifyJWT(refreshToken, keyStore.privateKey);
-            console.log('refreshToken',refreshToken)
-            console.log('aaa',keyStore.privateKey)
-            console.log('decodeUser',decodeUser)
             if (userId !== decodeUser.userId) {
                 throw new AuthFailureError('Invalid UserId in Token')
             }

@@ -6,10 +6,10 @@ const { SuccessResponse } = require("../core/success.response")
 
 class ProductController {
 
-    createProduct = asyncHandler(async (req , res , next) => {
+    createProduct = asyncHandler(async (req, res, next) => {
         new SuccessResponse({
             message: 'Create product success!',
-            metadata : await ProductServiceV2.createProduct(
+            metadata: await ProductServiceV2.createProduct(
                 req.body.product_type,
                 {
                     ...req.body,
@@ -19,6 +19,18 @@ class ProductController {
         }).send(res)
     })
 
+    publishProductByShop = async (req, res, next) => {
+        new SuccessResponse({
+            message: 'Publish Product success!',
+            metadata: await ProductServiceV2.publishProductByShop(
+                {
+                    product_id: req.params.id,
+                    product_shop : req.user.id
+                }
+            )
+        }).send(res)
+    }
+
     // QUERY 
     /**
      * @desc Get All Drafts for Shop
@@ -26,19 +38,19 @@ class ProductController {
      * @param { Number} skip
      * @return { JSON }
      */
-    getAllDraftsForShop = asyncHandler(async (req , res , next) => {
+    getAllDraftsForShop = asyncHandler(async (req, res, next) => {
         new SuccessResponse({
-            message : 'Get all drafts success!',
-            metadata : await ProductServiceV2.findAllDraftsForShop({
+            message: 'Get all drafts success!',
+            metadata: await ProductServiceV2.findAllDraftsForShop({
                 product_shop: req.user.userId
             })
         }).send(res)
     })
 
-    getAllPublishForShop = asyncHandler(async (req , res , next) => {
+    getAllPublishForShop = asyncHandler(async (req, res, next) => {
         new SuccessResponse({
-            message : 'Get all publish success!',
-            metadata : await ProductServiceV2.findAllPublishForShop({
+            message: 'Get all publish success!',
+            metadata: await ProductServiceV2.findAllPublishForShop({
                 product_shop: req.user.userId
             })
         }).send(res)
