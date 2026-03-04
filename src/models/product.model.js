@@ -1,21 +1,20 @@
 // @ts-nocheck
 'use strict'
 
-const mongoose = require('mongoose'); // Import chuẩn
+const mongoose = require('mongoose');
 const { Schema, model } = mongoose;
 const slugify = require('slugify')
 
 const COLLECTION_NAME = 'Products'
 const COLLECTION_CLOTHING_NAME = 'Clothings'
 const COLLECTION_ELECTRONIC_NAME = 'Electronics'
-const COLLECTION_FURNITURE_NAME = 'Furnitures' // Đã sửa Fornitures -> Furnitures
+const COLLECTION_FURNITURE_NAME = 'Furnitures'
 
 const DOCUMENT_NAME = 'Product'
 const DOCUMENT_CLOTHING_NAME = 'Clothing'
 const DOCUMENT_ELECTRONIC_NAME = 'Electronic'
-const DOCUMENT_FURNITURE_NAME = 'Furniture' // Đã sửa Forniture -> Furniture
+const DOCUMENT_FURNITURE_NAME = 'Furniture'
 
-// Schema chung cho các loại sản phẩm con (kế thừa)
 const baseProductSchema = {
     product_shop: { type: Schema.Types.ObjectId, ref: 'Shop', required: true }
 }
@@ -27,7 +26,6 @@ var productSchema = new Schema({
     product_slug: String,
     product_price: { type: Number, required: true },
     product_quantity: { type: Number, required: true, min: 0 },
-    // Sửa lại enum cho khớp với chính tả mới
     product_type: { type: String, required: true, enum: ['Electronics', 'Clothings', 'Furnitures'] },
     product_shop: { type: Schema.Types.ObjectId, ref: 'Shop' },
     product_attributes: { type: Schema.Types.Mixed, required: true },
@@ -48,7 +46,7 @@ var productSchema = new Schema({
         index: true,
         select: false 
     },
-    isPublish: {
+    isPublished: {
         type: Boolean,
         default: false,
         index: true,
@@ -94,7 +92,7 @@ const furnitureSchema = new Schema({
     size: String,
     material: String
 }, {
-    collection: COLLECTION_FURNITURE_NAME, // Dùng biến đã sửa
+    collection: COLLECTION_FURNITURE_NAME,
     timestamps: true
 })
 
@@ -102,5 +100,5 @@ module.exports = {
     product: model(DOCUMENT_NAME, productSchema),
     clothing: model(DOCUMENT_CLOTHING_NAME, clothingSchema),
     electronic: model(DOCUMENT_ELECTRONIC_NAME, electronicSchema),
-    furniture: model(DOCUMENT_FURNITURE_NAME, furnitureSchema) // Export đúng tên
+    furniture: model(DOCUMENT_FURNITURE_NAME, furnitureSchema)
 };

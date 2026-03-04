@@ -2,6 +2,7 @@
 
 const { BadRequestError } = require('../core/error.response')
 const { product, clothing, electronic, furniture } = require('../models/product.model')
+const { findAllDraftsForShop, publishProductByShop , findAllPublishForShop } = require('../models/repositories/product.repo')
 
 class ProductFactory {
     static productRegistry = {}
@@ -15,6 +16,20 @@ class ProductFactory {
         if (!productClass) throw new BadRequestError(`Invalid Product Type: ${type}`)
 
         return new productClass(payload).createProduct()
+    }
+
+    static async publishProductByShop({product_shop , product_id}) {
+        return await publishProductByShop({product_shop , product_id})
+    }
+
+    static async findAllDraftsForShop({ product_shop , limit = 50, skip = 0 }) {
+        const query = { product_shop , isDraft : true}
+        return await findAllDraftsForShop({query , limit , skip})
+    }
+
+    static async findAllPublishForShop({ product_shop , limit = 50, skip = 0 }) {
+        const query = { product_shop , isPublished : true}
+        return await findAllDraftsForShop({query , limit , skip})
     }
 }
 
@@ -34,7 +49,16 @@ class Product {
     }
 
     async createProductModel(product_id) {
-        return await product.create({ ...this, _id: product_id })
+        return await product.create({
+            _id: product_id,
+            product_name: this.product_name,
+            product_thumb: this.product_thumb,
+            product_description: this.product_description,
+            product_price: this.product_price,
+            product_quantity: this.product_quantity,
+            product_type: this.product_type,
+            product_shop: this.product_shop
+        })
     }
 }
 
