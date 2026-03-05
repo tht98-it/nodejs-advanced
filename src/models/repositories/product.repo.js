@@ -11,19 +11,52 @@ const findAllPublishForShop = async ({ query, limit, skip }) => {
     return await queryProduct({query , limit , skip})
 }
 
-const publishProductByShop = async ({ product_shop , product_id}) => {
-    const foundShop = await product.findOne({
-        product_shop: new Types.ObjectId(product_shop),
-        _id: new Types.ObjectId(product_id)
-    })
+const searchProductByUser = async ({ keySearch }) => {
+    const result = await product
+        .find(
+            { $text: { $search: keySearch } },
+            { score: { $meta: "textScore" } }
+        )
+        .sort({ score: { $meta: "textScore" } })
+        .lean()
 
-    if(!foundShop) return null
-
-    foundShop.isDraft = false
-    foundShop.isPublished = true
-    const { modifiedCount} = await foundShop.updateOne(foundShop)
-    return modifiedCount;
+    return result
 }
+
+const publishProductByShop = async ({ product_shop, product_id }) => {
+    const { modifiedCount } = await product.updateOne(
+        {
+            product_shop: new Types.ObjectId(product_shop),
+            _id: new Types.ObjectId(product_id)
+        },
+        {
+            $set: {
+                isDraft: false,
+                isPublished: true
+            }
+        }
+    )
+
+    return modifiedCount
+}
+
+const unPublishProductByShop = async ({ product_shop, product_id }) => {
+    const { modifiedCount } = await product.updateOne(
+        {
+            product_shop: new Types.ObjectId(product_shop),
+            _id: new Types.ObjectId(product_id)
+        },
+        {
+            $set: {
+                isDraft: true,
+                isPublished: false
+            }
+        }
+    )
+
+    return modifiedCount
+}
+
 
 const queryProduct = async ({ query, limit, skip }) => {
     return await product.find(query)
@@ -38,5 +71,7 @@ const queryProduct = async ({ query, limit, skip }) => {
 module.exports = {
     findAllDraftsForShop,
     publishProductByShop,
-    findAllPublishForShop
+    findAllPublishForShop,
+    unPublishProductByShop,
+    searchProductByUser
 }

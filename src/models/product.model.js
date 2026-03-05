@@ -57,6 +57,12 @@ var productSchema = new Schema({
     timestamps: true
 });
 
+// Create index for search 
+productSchema.index({
+    product_name : 'text',
+    product_description : 'text'
+})
+
 
 productSchema.pre('save', async function() { 
     console.log('--- Middleware running for:', this.product_name);

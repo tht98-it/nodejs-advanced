@@ -2,7 +2,7 @@
 
 const { BadRequestError } = require('../core/error.response')
 const { product, clothing, electronic, furniture } = require('../models/product.model')
-const { findAllDraftsForShop, publishProductByShop , findAllPublishForShop } = require('../models/repositories/product.repo')
+const { findAllDraftsForShop, publishProductByShop, unPublishProductByShop } = require('../models/repositories/product.repo')
 
 class ProductFactory {
     static productRegistry = {}
@@ -20,6 +20,14 @@ class ProductFactory {
 
     static async publishProductByShop({product_shop , product_id}) {
         return await publishProductByShop({product_shop , product_id})
+    }
+
+    static async unPublishProductByShop({product_shop , product_id}) {
+        return await unPublishProductByShop({product_shop , product_id})
+    }
+
+    static async searchProducts({ keySearch }) {
+        
     }
 
     static async findAllDraftsForShop({ product_shop , limit = 50, skip = 0 }) {
@@ -57,7 +65,8 @@ class Product {
             product_price: this.product_price,
             product_quantity: this.product_quantity,
             product_type: this.product_type,
-            product_shop: this.product_shop
+            product_shop: this.product_shop,
+            product_attributes: this.product_attributes
         })
     }
 }

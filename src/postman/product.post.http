@@ -1,8 +1,9 @@
 @url_dev=http://localhost:3056/v1/api
 @api_key=my-secret-key-123
-@client_id=replace-with-client-id
-@access_token=replace-with-access-token
-@product_id=replace-with-product-id
+@client_id=69a7cf40dcbb44780eec01ce
+@access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWE3Y2Y0MGRjYmI0NDc4MGVlYzAxY2UiLCJlbWFpbCI6Im5vdmFAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzI2OTYwNTEsImV4cCI6MTc3Mjg2ODg1MX0.vzODAMbQ5nX3RhU1BI-ouCmw9UMMC03QeTSp80YKPeQ
+@refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWE3Y2Y0MGRjYmI0NDc4MGVlYzAxY2UiLCJlbWFpbCI6Im5vdmFAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzI2OTYwNTEsImV4cCI6MTc3MzMwMDg1MX0.2XecZ12RuY7aF7JVXCNBezsDHPSyVo5lCUPTlyGReQ8
+@product_id=69a93047e490a3b59641f97f
 
 ### product/create
 POST {{url_dev}}/product
@@ -12,21 +13,28 @@ x-client-id: {{client_id}}
 authorization: {{access_token}}
 
 {
-  "product_type": "clothing",
+  "product_type": "Clothings",
   "product_name": "Basic Tee",
   "product_thumb": "https://example.com/basic-tee.jpg",
   "product_description": "Basic cotton tee",
   "product_price": 29,
   "product_quantity": 100,
   "product_attributes": {
-    "brand": "Acme",
+    "branch": "Acme",
     "size": "M",
     "material": "cotton"
   }
 }
 
 ### product/publish
-POST {{url_dev}}/product/public/{{product_id}}
+POST {{url_dev}}/product/publish/{{product_id}}
+Content-Type: application/json
+x-api-key: {{api_key}}
+x-client-id: {{client_id}}
+authorization: {{access_token}}
+
+### product/unPublish
+POST {{url_dev}}/product/unPublish/{{product_id}}
 Content-Type: application/json
 x-api-key: {{api_key}}
 x-client-id: {{client_id}}
