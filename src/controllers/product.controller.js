@@ -67,6 +67,30 @@ class ProductController {
             })
         }).send(res)
     })
+
+    getListSearchProduct = asyncHandler(async (req, res, next) => {
+        new SuccessResponse({
+            message: 'Get list getAllPublishForShop success!',
+            metadata: await ProductServiceV2.searchProducts(req.params)
+        }).send(res)
+    })
+
+    findAllProducts = asyncHandler(async (req, res, next) => {
+        new SuccessResponse({
+            message: 'Get list findAllProducts success!',
+            metadata: await ProductServiceV2.findAllProducts(req.query)
+        }).send(res)
+    })
+
+    findProduct = asyncHandler(async (req, res, next) => {
+        new SuccessResponse({
+            message: 'Get list findAllProducts success!',
+            metadata: await ProductServiceV2.findProduct({
+                product_id : req.params.productId
+        })
+        }).send(res)
+    })
+
 }
 
 module.exports = new ProductController()

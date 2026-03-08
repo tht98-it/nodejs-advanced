@@ -5,6 +5,8 @@
 @refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OWE3Y2Y0MGRjYmI0NDc4MGVlYzAxY2UiLCJlbWFpbCI6Im5vdmFAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzI2OTYwNTEsImV4cCI6MTc3MzMwMDg1MX0.2XecZ12RuY7aF7JVXCNBezsDHPSyVo5lCUPTlyGReQ8
 @product_id=69a93047e490a3b59641f97f
 
+@keySearch=Basic Tee
+
 ### product/create
 POST {{url_dev}}/product
 Content-Type: application/json
@@ -27,14 +29,14 @@ authorization: {{access_token}}
 }
 
 ### product/publish
-POST {{url_dev}}/product/publish/{{product_id}}
+PUT {{url_dev}}/product/publish/{{product_id}}
 Content-Type: application/json
 x-api-key: {{api_key}}
 x-client-id: {{client_id}}
 authorization: {{access_token}}
 
 ### product/unPublish
-POST {{url_dev}}/product/unPublish/{{product_id}}
+PUT {{url_dev}}/product/unPublish/{{product_id}}
 Content-Type: application/json
 x-api-key: {{api_key}}
 x-client-id: {{client_id}}
@@ -53,3 +55,9 @@ Content-Type: application/json
 x-api-key: {{api_key}}
 x-client-id: {{client_id}}
 authorization: {{access_token}}
+
+### product/publish
+GET {{url_dev}}/product/search/{{keySearch}}
+Content-Type: application/json
+x-api-key: {{api_key}}
+

@@ -1,75 +1,69 @@
 # Problem Clarifier (RUN_ID: 20260302_151232)
 
 ## Intake summary (what you told me)
-- Context: Bug in `publishProductByShop` at `src/model/repositoris/product.repo.js`.
-- Symptom: API call returns success but MongoDB product document does not change.
-- Environment: local dev.
+- Context: Need new Product Service API operations based on existing service/controller/model/route structure in this project.
+- Symptom: Missing endpoints/methods for `findAll`, `findOne`, `SelectData`, and `unSelectData`.
+- Environment: UNKNOWN (likely local development project).
 - Evidence provided:
-  - Text/logs: Endpoint is `POST {{url_dev}}/product/public/69a93047e490a3b59641f97f` with `x-api-key`, `x-client-id`, `authorization` headers.
+  - Text/logs: User request text only.
   - Screenshots: None provided.
-- Unknowns: exact start date and recent changes remain unknown.
+- Unknowns: Exact endpoint paths, HTTP methods, request/response schema, filter/pagination behavior, error handling rules, auth requirements, and verification method.
 
 ## Clarifying questions (max 8)
-1) None. Required details for a testable ticket are now provided.
+1) For `findAll` and `findOne`, what exact response shape should be returned (fields + envelope format)?
+2) What identifiers should `findOne`, `SelectData`, and `unSelectData` use (e.g., product `id`, `sku`, or something else)?
+3) Should `SelectData` / `unSelectData` update a specific field (for example `isSelected`), and if so what field name/type exists in the current Product model?
+4) Which HTTP methods and route paths do you want for each API (or should we follow the project�s existing Product route convention)?
+5) Does `findAll` require pagination, sorting, searching, or filtering? If yes, what query params are required?
+6) Are there authorization/role constraints for these APIs, or should they match existing Product endpoints exactly?
+7) What should happen when product is not found or input is invalid (status codes + error format)?
+8) How do you want verification done: unit/integration test updates, or manual API test steps only?
 
 ## Assumptions (only if needed)
-- (ASSUMPTION) API response contract should remain unchanged except correctness of `metadata`/write result semantics if required by existing behavior.
+- (ASSUMPTION) This is a feature request (not a bug) to add missing Product APIs in an existing Node.js codebase.
+- (ASSUMPTION) Implementation must follow existing architecture and conventions in current `service`, `controller`, `models`, and `route` layers.
+- (ASSUMPTION) Risk is at least medium until API contract details are confirmed.
 
 ## Paste into $task-breaker
 ```txt
-Title: Fix publish endpoint success response without MongoDB state change for product publish
+Title: Add Product APIs findAll, findOne, SelectData, and unSelectData following existing architecture
 
 Context
-- App/module: `src/model/repositoris/product.repo.js` (`publishProductByShop`)
-- Environment (dev/prod/staging): local dev
-- Started (YYYY-MM-DD or UNKNOWN): UNKNOWN (observed on 2026-03-05)
+- App/module: Product Service API (service/controller/models/route layers)
+- Environment (dev/prod/staging): UNKNOWN
+- Started (YYYY-MM-DD or UNKNOWN): UNKNOWN
 - Recent changes: UNKNOWN
 
 Expected vs Actual
-- Expected: `POST {{url_dev}}/product/public/69a93047e490a3b59641f97f` must persist:
-  - `isPublished = true`
-  - `isDraft = false`
-  - `updatedAt` changed
-- Actual: Response returns success but document is unchanged.
-- Error evidence (logs/status codes/screenshot notes):
-  - Response JSON:
-    {
-      "message": "Publish Product success!",
-      "status": 200,
-      "metadata": 0
-    }
-  - Before and after DB snapshots for `_id: 69a93047e490a3b59641f97f` are identical:
-    - `isDraft` remains `true`
-    - `isPublished` remains `false`
-    - `updatedAt` unchanged at `2026-03-05T07:27:03.186Z`
+- Expected: Product module exposes `findAll`, `findOne`, `SelectData`, and `unSelectData` APIs consistent with existing code patterns and API conventions.
+- Actual: These APIs are requested but currently not available/complete in the Product module.
+- Error evidence (logs/status codes/screenshot notes): No logs/screenshots provided; request came as feature requirement.
 
 Repro steps
-1) Call `POST {{url_dev}}/product/public/69a93047e490a3b59641f97f` with valid `x-api-key`, `x-client-id`, `authorization`.
-2) Observe response `{ "message": "Publish Product success!", "status": 200, "metadata": 0 }`.
-3) Query MongoDB by `_id: 69a93047e490a3b59641f97f`.
-4) Compare publish fields and timestamp before/after.
-- Frequency (always/sometimes): always (100% reproducible)
-- Preconditions (role/data/env vars): valid auth headers, product exists, local dev database
+1) Open current Product routes/controllers/services and check available handlers.
+2) Confirm missing handlers/endpoints for `findAll`, `findOne`, `SelectData`, `unSelectData`.
+- Frequency (always/sometimes): Always (feature gap)
+- Preconditions (role/data/env vars): Existing Product model and API scaffold present.
 
 Scope
-- In-scope: publish API flow and repository write behavior for `publishProductByShop`.
-- Out-of-scope: unrelated product endpoints and broad product model refactor.
-- Constraints: keep existing API contract unless change is required to align success response with actual write outcome.
+- In-scope: Add/complete Product API methods and routing for `findAll`, `findOne`, `SelectData`, `unSelectData` based on existing project structure.
+- Out-of-scope: Refactoring unrelated modules; changing global API format without explicit requirement.
+- Constraints: Preserve existing architecture and coding conventions in service/controller/model/route.
 
 Risk
 - Proposed: M
-- Rationale: persistence correctness issue in repository/service path; likely affects product visibility state and downstream listing behavior.
+- Rationale: API-contract and data-model decisions can affect existing clients and behavior.
 
 Done when
-- [ ] Calling publish endpoint updates DB state for `_id: 69a93047e490a3b59641f97f` (or equivalent test product): `isPublished=true`, `isDraft=false`, `updatedAt` changes.
-- [ ] API success semantics align with actual write result (no false-positive success with unchanged doc).
-- [ ] No regression: draft/unpublish and product read/list flows still behave correctly.
+- [ ] Product endpoints/methods for `findAll`, `findOne`, `SelectData`, `unSelectData` exist and are wired through route -> controller -> service.
+- [ ] Behavior and responses match the project�s existing Product/API conventions (including error handling).
+- [ ] No regression: Existing Product APIs continue to function with unchanged contracts unless explicitly approved.
 
 Suggested Reads (for investigator)
-- `src/model/repositoris/product.repo.js`
+- UNKNOWN unless user provides paths; otherwise list exact paths given by user/artifacts.
 
 Verification notes
-- Commands/tests: add or run targeted test asserting MongoDB field changes and write result for publish action.
-- Manual checks: execute endpoint once, record response JSON, and capture before/after DB snapshots for same `_id`.
-- Evidence to capture: response payload, write result (matched/modified count), and DB before/after documents.
+- Commands/tests: Run project test/lint commands relevant to Product module (UNKNOWN exact command).
+- Manual checks: Call each endpoint with valid/invalid input and verify success/error responses.
+- Evidence to capture: Endpoint list, request/response samples, and regression test output.
 ```
